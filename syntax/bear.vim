@@ -18,7 +18,7 @@ syntax keyword bearInclude
       \ import
 
 syntax keyword bearStorageClass
-      \ static extern compt hid pub mut
+      \ static extern compt hid pub mut export
 
 syntax keyword bearStructure
       \ variant struct union deftype contract
