@@ -40,6 +40,7 @@ syntax keyword bearKeyword
       \ requires
       \ has is move as
       \ self Self typeof 
+      \ struct_apply_generic
 
 syntax keyword bearSpecial var 
 
