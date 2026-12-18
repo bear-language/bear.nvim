@@ -40,7 +40,7 @@ syntax keyword bearKeyword
       \ requires
       \ has is move as
       \ self Self typeof 
-      \ struct_apply_generic
+      \ struct_apply_generic params_type_of return_type_of
 
 syntax keyword bearSpecial var 
 
@@ -93,7 +93,7 @@ syntax match bearOperator /\v\+\+|--|\.\.\./
 syntax match bearSpecial /=>/
 
 " highlight builtins as special
-syntax match bearSpecial /@same_type\|@type_to_str\|@has_contract\|@static_assert\|@defined\|@all_members_have_contract\|@inferable_as\|@is_struct\|@is_union\|@is_variant\|@err\|@warn\|@note\|@help\|@alignof\|@sizeof\|@id\|@type_id\|@members_of\|@statics_of\|@scoped_id\|@todo\|@in_compt\|@ptr_write\|@ptr_read\|@panic\|@debug/
+syntax match bearSpecial /@same_type\|@type_to_str\|@has_contract\|@static_assert\|@defined\|@all_members_have_contract\|@inferable_as\|@is_struct\|@is_union\|@is_variant\|@is_fn_ptr\|@err\|@warn\|@note\|@help\|@alignof\|@sizeof\|@id\|@type_id\|@members_of\|@statics_of\|@scoped_id\|@todo\|@in_compt\|@ptr_write\|@ptr_read\|@panic\|@debug/
 
 " ------------------------
 " delims / punc
