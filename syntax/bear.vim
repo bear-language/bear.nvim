@@ -33,7 +33,7 @@ syntax keyword bearRepeat
       \ while for in
 
 syntax keyword bearMacro
-      \  alignas 
+      \  alignas maybe_zero_sized
 
 syntax keyword bearKeyword
       \ mod use fn mt dt
