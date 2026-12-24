@@ -74,11 +74,8 @@ syntax region bearString start=/"/ skip=/\\"/ end=/"/
 " ------------------------
 " operators
 " ------------------------
-" 4-char
-syntax match bearOperator /\v>>>=/
-
 " 3-char
-syntax match bearOperator /\v<<=|>>=|>>>|\.\.\.=/
+syntax match bearOperator /\v<<=|>>=|\.\.\.=/
 
 " 2-char
 syntax match bearOperator /\.\.\|<<\|>>\|>=\|<=\|==\|!=\|+=\|-=\|*=\|\/=\|%=\|&=\|\^=\|||\|&&/
