@@ -65,17 +65,28 @@ syntax match bearNumber /\<[0-9]\+\>/
 " float
 syntax match bearFloat /\<[0-9]\+\.[0-9]\+\([eE][+-]\?[0-9]\+\)\?\>/
 
-" char literal (handles escapes roughly)
-syntax match bearChar /'\([^'\\]\|\\.\)'/
+" escapes (errors first: later defs win)
+syntax match bearEscapeError /\\./ contained
+syntax match bearEscapeError /\\0\o\+/ contained
+syntax match bearEscapeError /\\x\x*/ contained
+syntax match bearEscape /\\[nrtabfv"'\\]/ contained
+syntax match bearEscape /\\0\%(0*\%([0-3]\o\o\|\o\{1,2}\)\)\=\o\@!/ contained
+syntax match bearEscape /\\x0*\x\{1,2}\x\@!/ contained
+
+" char literal
+syntax match bearCharError /'\\[^']\+'/ contains=bearCharEscape
+syntax match bearChar /'[^'\\]'/
+syntax match bearChar /'\\[0nrtabfv"'\\]'/ contains=bearCharEscape
+syntax match bearCharEscape /\\./ contained
 
 " string literal
-syntax region bearString start=/"/ skip=/\\"/ end=/"/
+syntax region bearString start=/"/ skip=/\\\\\|\\"/ end=/"/ end=/$/ contains=bearEscape,bearEscapeError
 
 " ------------------------
 " operators
 " ------------------------
 " 3-char
-syntax match bearOperator /\v<<=|>>=|\.\.\.=/
+syntax match bearOperator /<<=\|>>=\|\.\.\.=/
 
 " 2-char
 syntax match bearOperator /\.\.\|<<\|>>\|>=\|<=\|==\|!=\|+=\|-=\|*=\|\/=\|%=\|&=\|\^=\|||\|&&/
@@ -158,6 +169,10 @@ highlight default link bearNumber      Number
 highlight default link bearFloat       Float
 highlight default link bearString      String
 highlight default link bearChar        Character
+highlight default link bearCharError   Error
+highlight default link bearEscape      SpecialChar
+highlight default link bearCharEscape  SpecialChar
+highlight default link bearEscapeError Error
 highlight default link bearTodo        Todo
 highlight default link bearComment     Comment
 let b:current_syntax = "bear"
