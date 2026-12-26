@@ -119,6 +119,9 @@ syntax match bearFunction /\<[a-z_][A-Za-z0-9_]*\ze\s*(/
 " turbofish: foo::<...> / foo::T
 syntax match bearFunction /\<[a-z_][A-Za-z0-9_]*\ze::/
 
+" fn foo / mt foo
+syntax match bearFunction /\%(\<\%(fn\|mt\)\s\+\)\@<=[a-z_][A-Za-z0-9_]*/
+
 " highlight as keyword, like typeof
 syntax match bearKeyword /decay/
 
