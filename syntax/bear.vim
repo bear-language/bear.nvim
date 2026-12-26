@@ -160,7 +160,6 @@ highlight default link bearTypeDef     Type
 highlight default link bearBoolean     Boolean
 highlight default link bearConstant    Constant
 highlight default link bearPascalType  Type
-highlight default link bearIdentifier  Identifier
 highlight default link bearScopedIdentifier Identifier
 highlight default link bearFunction    Function
 highlight default link bearOperator    Operator
