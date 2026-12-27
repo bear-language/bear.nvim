@@ -27,7 +27,7 @@ syntax keyword bearStatement
       \ return yield break continue
 
 syntax keyword bearConditional
-      \ if else match
+      \ if else match try or_return
 
 syntax keyword bearRepeat
       \ while for in
