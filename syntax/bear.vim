@@ -39,7 +39,7 @@ syntax keyword bearKeyword
       \ mod use fn mt dt
       \ requires
       \ has is move as
-      \ self Self typeof 
+      \ self Self typeof struct_at
       \ struct_apply_generic params_type_of return_type_of
 
 syntax keyword bearSpecial var 
